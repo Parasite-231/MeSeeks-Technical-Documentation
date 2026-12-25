@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML site: no framework, package manager or build command.
+[build]
+  publish = "."
+
+# There is no index.html, so serve the documentation page at the site root.
+[[redirects]]
+  from = "/"
+  to = "/meseeks_project_documentation.html"
+  status = 200
