@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MeSeeks is a web platform that connects households with workers who provide everyday home services.">
+  <title>MeSeeks | Project Documentation</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5d687b;
+      --brand: #2457d6;
+      --brand-dark: #183f9f;
+      --surface: #f5f7fb;
+      --line: #e2e7f0;
+      --white: #fff;
+      --accent: #eaf0ff;
+      --code: #111827;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(24, 43, 82, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--surface);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 5;
+    }
+
+    .topbar-inner {
+      max-width: 1120px; margin: auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand span { color: var(--brand); }
+
+    nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: .9rem; }
+    nav a { color: var(--muted); font-weight: 600; }
+
+    .hero {
+      color: white;
+      background: linear-gradient(125deg, #142b61, #2457d6 65%, #4e82ee);
+      padding: 76px 24px 82px;
+    }
+
+    .hero-inner { max-width: 1120px; margin: auto; }
+
+    .eyebrow {
+      display: inline-block; padding: 5px 11px; border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px; font-size: .78rem; letter-spacing: .08em;
+      text-transform: uppercase; font-weight: 700;
+    }
+
+    h1 { font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.05; letter-spacing: -.055em; margin: 18px 0; }
+    .hero p { max-width: 720px; color: #e4ebff; font-size: 1.15rem; margin: 0; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .hero-meta span { background: rgba(255,255,255,.13); padding: 7px 12px; border-radius: 8px; font-size: .88rem; }
+
+    .layout {
+      max-width: 1120px; margin: -28px auto 70px; padding: 0 24px;
+      display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 26px;
+      align-items: start;
+    }
+
+    aside, main section {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+
+    aside { padding: 20px; position: sticky; top: 82px; }
+    aside h2 { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin: 0 0 12px; }
+    aside a { display: block; padding: 7px 0; color: #354158; font-size: .92rem; }
+    main { min-width: 0; }
+    main section { padding: 30px; margin-bottom: 20px; scroll-margin-top: 90px; }
+
+    h2 { font-size: 1.65rem; line-height: 1.25; letter-spacing: -.035em; margin: 0 0 14px; }
+    h3 { font-size: 1.08rem; margin: 24px 0 8px; }
+    p { margin: 0 0 14px; color: #3d485c; }
+    .lead { font-size: 1.08rem; color: #39465d; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+
+    .feature, .tech {
+      padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+    }
+
+    .feature strong, .tech strong { display: block; margin-bottom: 5px; }
+    .feature p, .tech p { font-size: .92rem; margin: 0; }
+
+    .number {
+      display: inline-grid; place-items: center; width: 28px; height: 28px;
+      border-radius: 8px; background: var(--accent); color: var(--brand);
+      font-size: .82rem; font-weight: 800; margin-bottom: 9px;
+    }
+
+    ul, ol { color: #3d485c; padding-left: 22px; margin: 10px 0 16px; }
+    li { margin: 5px 0; }
+
+    .callout {
+      border-left: 4px solid var(--brand); background: var(--accent);
+      border-radius: 0 10px 10px 0; padding: 14px 17px; color: #293b68; margin: 18px 0;
+    }
+
+    .tech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .tech small { color: var(--muted); display: block; margin-bottom: 5px; }
+
+    pre {
+      background: var(--code); color: #e5e7eb; border-radius: 12px;
+      padding: 17px 19px; overflow-x: auto; font-size: .9rem; line-height: 1.6;
+    }
+
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .repo-list { display: grid; gap: 10px; margin: 14px 0; }
+
+    .repo {
+      display: flex; justify-content: space-between; gap: 16px; align-items: center;
+      padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px;
+    }
+
+    .repo span { color: var(--muted); font-size: .86rem; }
+
+    .pill {
+      display: inline-block; background: #edf2ff; color: #244ba8;
+      border-radius: 999px; padding: 4px 9px; font-size: .78rem; font-weight: 700;
+    }
+
+    /* Architecture and database diagram styles */
+    .design-diagram {
+      width: 100%;
+      overflow-x: auto;
+      margin: 22px 0;
+      padding: 14px;
+      background: #f8faff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .design-diagram svg {
+      display: block;
+      width: 100%;
+      min-width: 580px;
+      height: auto;
+    }
+
+    .diagram-caption {
+      color: var(--muted);
+      font-size: .86rem;
+      margin-top: 10px;
+    }
+
+    .footer { text-align: center; color: var(--muted); padding: 30px 20px 45px; font-size: .9rem; }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; margin-top: -22px; }
+      aside { position: static; }
+      aside nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 16px; }
+      .topbar-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 55px 20px 65px; }
+      .layout { padding: 0 14px; }
+      main section { padding: 22px 19px; }
+      .grid, .tech-grid { grid-template-columns: 1fr; }
+      .repo { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="MeSeeks home">Me<span>Seeks</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#database">Database</a>
+        <a href="#setup">Setup guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="hero-inner">
+      <span class="eyebrow">Web application · Project documentation</span>
+      <h1>MeSeeks</h1>
+      <p>A service marketplace that connects households with workers for everyday home maintenance, repairs, and domestic tasks.</p>
+      <div class="hero-meta">
+        <span>React.js</span><span>Express.js</span><span>MongoDB</span><span>Bootstrap</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside>
+      <h2>On this page</h2>
+      <nav aria-label="Page contents">
+        <a href="#overview">01 · Overview</a>
+        <a href="#objectives">02 · Objectives</a>
+        <a href="#workflow">03 · How it works</a>
+        <a href="#features">04 · Features</a>
+        <a href="#technology">05 · Technology stack</a>
+        <a href="#architecture">06 · System architecture</a>
+        <a href="#database">07 · Database design</a>
+        <a href="#setup">08 · Local setup</a>
+        <a href="#repositories">09 · Repositories</a>
+        <a href="#status">10 · Project status</a>
+        <a href="#contributors">11 · Contributors</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="overview">
+        <h2>Project overview</h2>
+        <p class="lead">MeSeeks is an online platform designed to make it easier for people to find and hire workers for household services at negotiable prices.</p>
+        <p>Everyday tasks can require different kinds of help: a plumber to address a sanitation issue, an electrician to repair household equipment, a technician to service an air conditioner or refrigerator, or a housekeeper to assist with domestic chores. MeSeeks brings these service needs into one online platform, helping customers discover workers and arrange services more conveniently.</p>
+        <div class="callout"><strong>Product concept:</strong> A three-part platform serving customers, workers, and administrators, with features for service discovery, account management, feedback, and platform administration.</div>
+      </section>
+
+      <section id="objectives">
+        <h2>Project objectives</h2>
+        <div class="grid">
+          <div class="feature"><span class="number">01</span><strong>Make daily tasks easier</strong><p>Help users find assistance for common household needs through one online service.</p></div>
+          <div class="feature"><span class="number">02</span><strong>Expand work opportunities</strong><p>Connect service providers with people looking for household and repair services.</p></div>
+          <div class="feature"><span class="number">03</span><strong>Save time</strong><p>Simplify the process of finding and selecting a suitable worker.</p></div>
+          <div class="feature"><span class="number">04</span><strong>Support service quality</strong><p>Include worker verification, customer feedback, and payment options as part of the service experience.</p></div>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <h2>How MeSeeks works</h2>
+        <ol>
+          <li><strong>Create an account:</strong> Customers and workers use their respective registration and login interfaces.</li>
+          <li><strong>Choose a service:</strong> Customers select the type of household task they need help with.</li>
+          <li><strong>Select a worker:</strong> Customers browse and choose an available worker for the required service.</li>
+          <li><strong>Coordinate the service:</strong> The platform supports communication between administrators and workers.</li>
+          <li><strong>Share feedback:</strong> Customers can provide feedback about their service experience.</li>
+        </ol>
+        <p class="callout">The project description identifies negotiable pricing and payment options as product goals. Specific payment-provider integrations and transaction workflows should be documented separately if they are implemented.</p>
+      </section>
+
+      <section id="features">
+        <h2>Core features</h2>
+        <div class="grid">
+          <div class="feature"><strong>Three separate interfaces</strong><p>Distinct platform areas for customers, workers, and administrators.</p></div>
+          <div class="feature"><strong>Account management</strong><p>Login and registration functionality for customers and workers.</p></div>
+          <div class="feature"><strong>Administrator authentication</strong><p>A dedicated authentication system for administrative access.</p></div>
+          <div class="feature"><strong>Service and worker selection</strong><p>Interfaces for selecting a household service and choosing a worker.</p></div>
+          <div class="feature"><strong>Feedback system</strong><p>A way for users to share feedback about the services they receive.</p></div>
+          <div class="feature"><strong>Administrative controls</strong><p>An admin panel with banning functionality for platform moderation.</p></div>
+          <div class="feature"><strong>Admin–worker communication</strong><p>A communication channel between administrators and workers.</p></div>
+          <div class="feature"><strong>Worker verification goal</strong><p>Verification is part of the platform's service-quality objective; the exact verification procedure should be specified in operational documentation.</p></div>
+        </div>
+      </section>
+
+      <section id="technology">
+        <h2>Technology stack</h2>
+        <p>The application uses a JavaScript-based web stack, with React on the client side, Express on the server side, and MongoDB for data storage.</p>
+        <div class="tech-grid">
+          <div class="tech"><small>Frontend</small><strong>React.js</strong><p>Builds the user-facing web interface and client-side experience.</p></div>
+          <div class="tech"><small>CSS framework</small><strong>Bootstrap</strong><p>Provides responsive layout and interface styling utilities.</p></div>
+          <div class="tech"><small>Backend</small><strong>Express.js</strong><p>Provides the server-side application and API layer.</p></div>
+          <div class="tech"><small>Database</small><strong>MongoDB</strong><p>Stores application data in a document-oriented database.</p></div>
+        </div>
+        <h3>Development tools</h3>
+        <ul>
+          <li><strong>Code editors:</strong> Visual Studio Code and Sublime Text</li>
+          <li><strong>Code quality:</strong> ESLint for code linting and consistency</li>
+          <li><strong>Version control:</strong> Git and GitHub</li>
+          <li><strong>UI resources:</strong> Boxicons, Font Awesome, Flaticon, Color-Hex, Freepik, and online image-editing tools</li>
+          <li><strong>Learning and troubleshooting references:</strong> W3Schools and Stack Overflow</li>
+        </ul>
+      </section>
+
+      <!-- ADDED SECTION: SYSTEM ARCHITECTURE -->
+      <section id="architecture">
+        <h2>System architecture design</h2>
+        <p>MeSeeks follows a client-server architecture. The React.js frontend provides separate interfaces for customers, workers, and administrators. These interfaces communicate with the Express.js backend, which handles application requests and interacts with MongoDB for data storage.</p>
+
+        <div class="design-diagram">
+          <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg"
+               role="img" aria-label="MeSeeks system architecture diagram">
+
+            <defs>
+              <marker id="archArrow" markerWidth="8" markerHeight="8"
+                refX="6" refY="3" orient="auto">
+                <path d="M0 0 L6 3 L0 6" fill="none"
+                  stroke="#2457d6" stroke-width="1.3"/>
+              </marker>
+            </defs>
+
+            <!-- Client interfaces -->
+            <rect x="205" y="12" width="290" height="48"
+              rx="8" fill="#142b61"/>
+            <text x="350" y="33" fill="white" text-anchor="middle"
+              font-size="15" font-weight="bold">React.js Frontend</text>
+            <text x="350" y="49" fill="#e4ebff" text-anchor="middle"
+              font-size="10">Web application interface</text>
+
+            <!-- Role-based interfaces -->
+            <path d="M350 60 V83 M115 83 H585 M115 83 V105 M350 83 V105 M585 83 V105"
+              fill="none" stroke="#2457d6" stroke-width="1.6"
+              marker-end="url(#archArrow)"/>
+
+            <g fill="#eaf0ff" stroke="#2457d6" stroke-width="1.2">
+              <rect x="15" y="110" width="200" height="62" rx="7"/>
+              <rect x="250" y="110" width="200" height="62" rx="7"/>
+              <rect x="485" y="110" width="200" height="62" rx="7"/>
+            </g>
+
+            <g fill="#172033" text-anchor="middle">
+              <text x="115" y="135" font-size="14" font-weight="bold">Customer Interface</text>
+              <text x="115" y="153" font-size="10">Service discovery · Worker selection</text>
+
+              <text x="350" y="135" font-size="14" font-weight="bold">Worker Interface</text>
+              <text x="350" y="153" font-size="10">Worker account · Service activity</text>
+
+              <text x="585" y="135" font-size="14" font-weight="bold">Admin Interface</text>
+              <text x="585" y="153" font-size="10">Account management · Moderation</text>
+            </g>
+
+            <!-- API connection -->
+            <path d="M115 172 V198 H350 V218 M350 172 V218 M585 172 V198 H350"
+              fill="none" stroke="#2457d6" stroke-width="1.6"
+              marker-end="url(#archArrow)"/>
+
+            <!-- Backend -->
+            <rect x="175" y="222" width="350" height="65"
+              rx="8" fill="#2457d6"/>
+            <text x="350" y="248" fill="white" text-anchor="middle"
+              font-size="16" font-weight="bold">Express.js Backend</text>
+            <text x="350" y="267" fill="#e4ebff" text-anchor="middle"
+              font-size="11">API Routes · Request Handling · Application Logic</text>
+
+            <!-- Backend services -->
+            <path d="M350 287 V315" stroke="#2457d6" stroke-width="1.6"
+              marker-end="url(#archArrow)"/>
+
+            <rect x="45" y="320" width="610" height="52"
+              rx="8" fill="#edf2ff" stroke="#a9bce9"/>
+
+            <text x="350" y="341" fill="#183f9f"
+              text-anchor="middle" font-size="13" font-weight="bold">
+              Application Operations
+            </text>
+            <text x="350" y="358" fill="#354158"
+              text-anchor="middle" font-size="10">
+              Authentication · Service Selection · Worker Management · Feedback · Administration
+            </text>
+
+            <!-- Database -->
+            <path d="M350 372 V398" stroke="#2457d6" stroke-width="1.6"
+              marker-end="url(#archArrow)"/>
+
+            <rect x="225" y="402" width="250" height="30"
+              rx="7" fill="#142b61"/>
+            <text x="350" y="422" fill="white" text-anchor="middle"
+              font-size="13" font-weight="bold">MongoDB Database</text>
+          </svg>
+        </div>
+
+        <h3>Architecture components</h3>
+        <ul>
+          <li><strong>Customer interface:</strong> Allows customers to register, log in, explore services, select workers, and submit feedback.</li>
+          <li><strong>Worker interface:</strong> Provides workers with their account and service-related interface.</li>
+          <li><strong>Admin interface:</strong> Supports administrative account management, moderation, and communication with workers.</li>
+          <li><strong>React.js frontend:</strong> Renders the client-side interfaces and handles user interactions.</li>
+          <li><strong>Express.js backend:</strong> Processes application requests and provides the server-side API layer.</li>
+          <li><strong>MongoDB:</strong> Provides persistent document-based data storage for the application.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Architecture note:</strong> This is a logical representation
+          of the documented technology stack and platform roles. The exact
+          API routes, controller structure, and deployment topology may vary
+          in the implementation.
+        </div>
+      </section>
+
+      <!-- ADDED SECTION: DATABASE DESIGN -->
+      <section id="database">
+        <h2>Database design</h2>
+        <p>MeSeeks uses MongoDB, a NoSQL document database. The following conceptual data model illustrates the main data entities needed to support customer accounts, worker profiles, service discovery, service requests, feedback, and administrative communication.</p>
+
+        <div class="design-diagram">
+          <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg"
+               role="img" aria-label="MeSeeks conceptual database design">
+
+            <defs>
+              <marker id="dbArrow" markerWidth="8" markerHeight="8"
+                refX="6" refY="3" orient="auto">
+                <path d="M0 0 L6 3 L0 6" fill="none"
+                  stroke="#2457d6" stroke-width="1.3"/>
+              </marker>
+            </defs>
+
+            <!-- Collections -->
+            <g fill="#fff" stroke="#2457d6" stroke-width="1.4">
+              <rect x="15" y="15" width="195" height="115" rx="7"/>
+              <rect x="490" y="15" width="195" height="115" rx="7"/>
+              <rect x="245" y="185" width="210" height="130" rx="7"/>
+              <rect x="15" y="365" width="195" height="115" rx="7"/>
+              <rect x="490" y="365" width="195" height="115" rx="7"/>
+              <rect x="245" y="365" width="210" height="115" rx="7"/>
+            </g>
+
+            <!-- Collection headers -->
+            <g fill="#2457d6">
+              <path d="M22 15 H203 Q210 15 210 22 V45 H15 V22 Q15 15 22 15Z"/>
+              <path d="M497 15 H678 Q685 15 685 22 V45 H490 V22 Q490 15 497 15Z"/>
+              <path d="M252 185 H448 Q455 185 455 192 V215 H245 V192 Q245 185 252 185Z"/>
+              <path d="M22 365 H203 Q210 365 210 372 V395 H15 V372 Q15 365 22 365Z"/>
+              <path d="M497 365 H678 Q685 365 685 372 V395 H490 V372 Q490 365 497 365Z"/>
+              <path d="M252 365 H448 Q455 365 455 372 V395 H245 V372 Q245 365 252 365Z"/>
+            </g>
+
+            <!-- Collection names -->
+            <g fill="white" font-size="12" font-weight="bold" text-anchor="middle">
+              <text x="112" y="35">CUSTOMERS</text>
+              <text x="587" y="35">WORKERS</text>
+              <text x="350" y="205">SERVICE REQUESTS</text>
+              <text x="112" y="385">FEEDBACK</text>
+              <text x="587" y="385">ADMINISTRATORS</text>
+              <text x="350" y="385">SERVICES</text>
+            </g>
+
+            <!-- Collection fields -->
+            <g fill="#172033" font-size="10">
+              <text x="28" y="66">PK _id</text>
+              <text x="28" y="84">name, email</text>
+              <text x="28" y="102">password, contact</text>
+              <text x="28" y="120">account status</text>
+
+              <text x="503" y="66">PK _id</text>
+              <text x="503" y="84">name, email</text>
+              <text x="503" y="102">skills, contact</text>
+              <text x="503" y="120">availability, status</text>
+
+              <text x="260" y="240">PK _id</text>
+              <text x="260" y="258">customer_id</text>
+              <text x="260" y="276">worker_id, service_id</text>
+              <text x="260" y="294">request details, status</text>
+
+              <text x="28" y="416">PK _id</text>
+              <text x="28" y="434">customer_id</text>
+              <text x="28" y="452">worker_id, rating</text>
+              <text x="28" y="470">feedback, created_at</text>
+
+              <text x="503" y="416">PK _id</text>
+              <text x="503" y="434">name, email</text>
+              <text x="503" y="452">account credentials</text>
+              <text x="503" y="470">administrative role</text>
+
+              <text x="260" y="416">PK _id</text>
+              <text x="260" y="434">service_name</text>
+              <text x="260" y="452">description, category</text>
+              <text x="260" y="470">service information</text>
+            </g>
+
+            <!-- Relationships -->
+            <path d="M112 130 V155 H280 V185"
+              stroke="#2457d6" stroke-width="1.4"
+              fill="none" marker-end="url(#dbArrow)"/>
+
+            <path d="M587 130 V155 H420 V185"
+              stroke="#2457d6" stroke-width="1.4"
+              fill="none" marker-end="url(#dbArrow)"/>
+
+            <path d="M350 315 V340 H112 V365"
+              stroke="#2457d6" stroke-width="1.4"
+              fill="none" marker-end="url(#dbArrow)"/>
+
+            <path d="M350 315 V365"
+              stroke="#2457d6" stroke-width="1.4"
+              fill="none" marker-end="url(#dbArrow)"/>
+
+            <path d="M420 315 H587 V365"
+              stroke="#2457d6" stroke-width="1.4"
+              fill="none" stroke-dasharray="5 4"
+              marker-end="url(#dbArrow)"/>
+
+            <g fill="#5d687b" font-size="9">
+              <text x="155" y="151">1 : many</text>
+              <text x="485" y="151">1 : many</text>
+              <text x="190" y="338">1 : many</text>
+              <text x="365" y="345">1 : many</text>
+            </g>
+          </svg>
+        </div>
+
+        <h3>Proposed MongoDB collections</h3>
+        <ul>
+          <li><strong>Customers:</strong> Stores customer account information, contact details, and account status.</li>
+          <li><strong>Workers:</strong> Stores worker profiles, contact details, skills, availability, and account status.</li>
+          <li><strong>Services:</strong> Stores available household service categories and descriptions.</li>
+          <li><strong>Service Requests:</strong> Represents a customer's request for a service and its association with a selected worker and service.</li>
+          <li><strong>Feedback:</strong> Stores customer ratings and feedback associated with a service experience.</li>
+          <li><strong>Administrators:</strong> Stores administrative account information and role-related data.</li>
+        </ul>
+
+        <h3>Relationships between collections</h3>
+        <ul>
+          <li>A customer can create multiple service requests.</li>
+          <li>A worker can be associated with multiple service requests.</li>
+          <li>A service category can be associated with multiple service requests.</li>
+          <li>A customer can submit feedback about completed service experiences.</li>
+          <li>Administrators manage platform accounts and communicate with workers.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>Database design note:</strong> This is a conceptual
+          representation derived from the documented application features.
+          MongoDB stores documents rather than enforcing relational foreign
+          keys. The identifiers shown illustrate logical references between
+          collections. The actual collection names, fields, and document
+          structure should be verified against the project's MongoDB
+          implementation.
+        </div>
+      </section>
+
+      <section id="setup">
+        <h2>Run MeSeeks locally</h2>
+        <p>Follow the steps below to run the client and server applications on a local development machine.</p>
+
+        <h3>Prerequisites</h3>
+        <ul>
+          <li>Node.js 16.13.1 or later, subject to the versions supported by the project dependencies.</li>
+          <li>A Node.js package manager, such as npm.</li>
+          <li>MongoDB installed and running, or an accessible MongoDB instance.</li>
+          <li>MongoDB Compass (recommended for viewing and managing database data).</li>
+          <li>Git and an internet connection.</li>
+          <li>Project dependencies installed in both the client and server directories.</li>
+        </ul>
+
+        <h3>Step 1 — Clone the repositories</h3>
+        <p>Open a terminal and clone the client and server repositories into separate directories.</p>
+        <pre><code>git clone https://github.com/507S/MeSeeks.git
+git clone https://github.com/507S/MeSeeks-server.git</code></pre>
+
+        <h3>Step 2 — Install dependencies</h3>
+        <p>Open a terminal in each project directory and install its dependencies.</p>
+        <pre><code># Run in the client directory
+npm install
+
+# Run in the server directory
+npm install</code></pre>
+
+        <h3>Step 3 — Configure the server</h3>
+        <p>Configure the server's database connection and any required environment variables according to the project's configuration. Do not commit credentials or secrets to version control.</p>
+
+        <h3>Step 4 — Start both applications</h3>
+        <p>Open two terminal windows: one for the client and one for the server. Start each application using the command specified in its package configuration. The original project instructions use:</p>
+        <pre><code>npm start</code></pre>
+
+        <div class="callout"><strong>Configuration note:</strong> Confirm the server's required environment variables, MongoDB connection settings, and startup script in the repository before running the application. The exact configuration may vary by project version.</div>
+
+        <h3>Step 5 — Open the application</h3>
+        <p>When the client and server are running and the client is configured to use the local server, open:</p>
+        <pre><code>http://localhost:3000/home</code></pre>
+      </section>
+
+      <section id="repositories">
+        <h2>Source code repositories</h2>
+        <p>The project is maintained in separate repositories for the client-side interface and server-side application.</p>
+        <div class="repo-list">
+          <a class="repo" href="https://github.com/507S/MeSeeks.git" target="_blank" rel="noopener noreferrer">
+            <div><strong>MeSeeks — Client</strong><br><span>React-based user interface</span></div><span class="pill">GitHub ↗</span>
+          </a>
+          <a class="repo" href="https://github.com/507S/MeSeeks-server.git" target="_blank" rel="noopener noreferrer">
+            <div><strong>MeSeeks-server — Backend</strong><br><span>Server-side application</span></div><span class="pill">GitHub ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="status">
+        <h2>Project status and future improvements</h2>
+        <p>The project was completed according to its original scope. Potential future improvements include a more responsive user interface and additional platform capabilities.</p>
+        <p>Further product documentation could describe the worker-verification process, service-request lifecycle, payment workflow, privacy and security controls, and administrator moderation procedures in greater detail.</p>
+      </section>
+
+      <section id="contributors">
+        <h2>Project contributors</h2>
+        <ul>
+          <li>Salman Ahsan — <a href="mailto:salmanahsan@iut-dhaka.edu">salmanahsan@iut-dhaka.edu</a></li>
+          <li>Md. Muktadir Mazumder — <a href="mailto:muktadir@iut-dhaka.edu">muktadir@iut-dhaka.edu</a></li>
+          <li>Ahnaf Akib — <a href="mailto:ahnafakib@iut-dhaka.edu">ahnafakib@iut-dhaka.edu</a></li>
+        </ul>
+        <p>For setup questions, contact <a href="mailto:ahnafakib@iut-dhaka.edu">ahnafakib@iut-dhaka.edu</a>.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">MeSeeks · Project documentation</footer>
+</body>
+</html>
